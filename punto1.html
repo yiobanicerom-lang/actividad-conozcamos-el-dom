@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore</title>
+</head>
+<body>
+    <h1 id="titulo">TechStore</h1>
+
+    <p class="descripcion">Productos Disponibles</p>
+    <section id="catalogo">
+        <article class="producto" data-id="P001">
+            <h2>laptop lenovo</h2>
+
+            <p class="precio">$4.800.000</p>
+
+            <button class="btncomprar">Comprar</button>
+        </article>
+        <article class="producto" data-id="P002">
+            <h2>monitor LG</h2>
+            <p class="precio">$1.200.000</p>
+            <button class="btncomprar">Comprar</button>
+        </article>
+        <article class="producto" data-id="P003">
+            <h2>teclado mecanico</h2>
+            <p class="precio">$250.000</p>
+            <button class="btncomprar">Comprar</button>
+        </article>
+    </section>
+    <script>
+        console.log("== explorando el DOM ==");
+
+
+        // ==============================
+        // SELECCIONAR ELEMENTOS
+        // ==============================
+
+        const titulo = document.querySelector("#titulo");
+
+        const descripcion = document.querySelector(".descripcion");
+
+        const catalogo = document.querySelector("#catalogo");
+
+        const productos = document.querySelectorAll(".producto");
+
+        console.log(titulo);
+
+
+        // ==============================
+        // ACTIVIDAD 1
+        // ==============================
+
+        // Cantidad de productos
+
+        let cantidad = document.querySelectorAll(".producto").length;
+
+        console.log("Cantidad de productos: " + cantidad);
+
+
+        // Recorrer todos los productos utilizando forEach()
+
+        productos.forEach((producto, indice) => {
+
+        const nombre = producto.querySelector("h2").textContent;
+
+            console.log(`Producto ${indice + 1}: ${nombre}`);
+
+        });
+
+
+        // ==============================
+        // ACTIVIDAD 2
+        // NAVEGAR POR EL DOM
+        // ==============================
+
+        const primerProducto = productos[0];
+
+
+        // 1. Nombre del producto
+
+        const nombre = primerProducto.firstElementChild;
+
+        console.log("Nombre:", nombre.textContent);
+
+
+        // 2. Precio
+
+        const precio = nombre.nextElementSibling;
+
+        console.log("Precio:", precio.textContent);
+
+
+        // 3. Botón
+
+        const boton = precio.nextElementSibling;
+
+        console.log("Botón:", boton.textContent);
+
+
+        // 4. Elemento padre
+
+        const padre = primerProducto.parentElement;
+
+        console.log("Padre:", padre);
+
+
+        // 5. Hijos del producto
+
+        const hijos = primerProducto.children;
+
+        console.log("Hijos:", hijos);
+
+
+        // ==============================
+        // ACTIVIDAD 3
+        // MODIFICAR CONTENIDO
+        // ==============================
+
+
+        // 1. Cambiar el título
+
+        titulo.textContent = "TechStore — Tecnología para todos";
+
+
+        // 2. Cambiar Productos disponibles
+
+        descripcion.textContent = "3 productos disponibles";
+
+
+        // 3. Cambiar el nombre del segundo producto
+
+        const segundoProducto = productos[1];
+
+        segundoProducto.firstElementChild.textContent = "Monitor LG UltraWide";
+
+
+        // ==============================
+        // ACTIVIDAD 4
+        // ATRIBUTOS
+        // ==============================
+
+
+        // Leer data-id de cada producto
+
+        productos.forEach((producto) => {
+
+        console.log("ID:", producto.dataset.id);
+
+    });
+
+
+        // Agregar data-stock a cada producto
+
+        productos.forEach((producto) => {
+
+        producto.dataset.stock = "10";
+
+        console.log("Stock:", producto.dataset.stock);
+
+    });
+
+
+        // ==============================
+        // ACTIVIDAD 5
+        // ESTILOS
+        // ==============================
+
+
+        // Función para destacar productos
+
+        function destacarProducto(producto) {
+
+        // Agregar clase destacado
+
+        producto.classList.add("destacado");
+
+        // Cambiar el fondo
+
+        producto.style.backgroundColor = "#e8f5e9";
+
+        // Modificar el borde
+
+        producto.style.border = "3px solid #39A900";
+
+    }
+
+
+    // Utilizar la función sobre diferentes productos
+
+    destacarProducto(productos[0]);
+
+    destacarProducto(productos[2]);
+
+</script>
+</body>
+</html>
